@@ -1,0 +1,4 @@
+/* ---------- 浮动面板骨架：状态栏融进灰底 ---------- */
+.statusbar { background: transparent; }
+.status-button { border-radius: 999px; padding: 0 10px; }
+.status-button:hover { background: rgba(20, 24, 32, 0.06); }

@@ -1,0 +1,35 @@
+/* 清屿 · 暗色配色：深灰底、稍亮的浮动面板。 */
+:root {
+  --bg-color: #1e2126;
+  --text-color: #e8eaed;
+  --side-bar-bg-color: #1e2126;
+  --control-text-color: #b6bcc5;
+  --item-hover-bg-color: rgba(255, 255, 255, 0.06);
+  --active-file-bg-color: #2c313a;
+  --primary-color: #4d94ff;
+  --select-text-bg-color: #2b4a7a;
+  --window-border: 1px solid #333842;
+  --ui-border-color: #333842;
+  --meta-content-color: #8a9099;
+  --qy-backdrop: #14161a;
+  --qy-panel: #1e2126;
+  --qy-border: #333842;
+  --qy-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --qy-pill-bg: #2c313a;
+  --qy-strong: #f2f4f7;
+  --qy-text: #b6bcc5;
+  --qy-muted: #8a9099;
+}
+:root, body {
+  --ui-bg: #1e2126;
+  --ui-panel: #1e2126;
+  --ui-hover: rgba(255, 255, 255, 0.06);
+  --ui-active: #2c313a;
+  --ui-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+body.qingyu-accent-green { --primary-color: #2fbf9b; --ui-accent: #2fbf9b; }
+body.qingyu-accent-amber { --primary-color: #f0a13c; --ui-accent: #f0a13c; }
+
+/* 通用输入框暗色（v1.3.4 自 misc-dark 挪入，与亮色同槽） */
+.text-input { background: #262b33; }
+.text-input:focus { background: #1e2126; }

@@ -1,0 +1,33 @@
+{
+  "id": "morz-qingyu",
+  "name": "清屿",
+  "nameEn": "Qingyu",
+  "version": "1.3.4",
+  "author": "Morz",
+  "description": "浅灰底上的白色浮动面板：大圆角、细描边、柔和阴影，蓝色胶囊主按钮与浅灰胶囊选中行，疏朗的现代客户端气质。明暗成对。",
+  "repo": "cumany/morz-qingyu",
+  "homepage": "https://github.com/cumany/morz-qingyu",
+  "modes": [
+    "light",
+    "dark"
+  ],
+  "light": "theme.css",
+  "dark": "theme-dark.css",
+  "license": "MIT",
+  "preview": "preview.png",
+  "changelog": "1.3.4：修复槽位归属（右栏/菜单弹窗/工作区按钮/通用输入框归 colors 槽，侧栏搜索/筛选归 sidebar 槽），默认外观不变；补发布字段（repo/homepage/license/minAppVersion）。\n1.3.3：封面右侧换真实界面截图局部（侧栏与正文同框）；修复暗色表格斑马纹白底、代码块白底。\n1.3.2：封面图更新为局部效果设计图（浮动面板岛屿构图），不再使用界面截图。\n1.3.1：吸顶文件夹头背景与侧栏面板同色，消除展开文件夹行外的直角色带。\n1.3.0：按 11 个槽位模块拆分，支持主题混搭；可按槽位借用或被其它底主题混入。",
+  "slots": [
+    "colors",
+    "typography",
+    "headings",
+    "code",
+    "lists",
+    "quote",
+    "tables",
+    "misc",
+    "sidebar",
+    "titlebar",
+    "statusbar"
+  ],
+  "minAppVersion": "0.4.0"
+}

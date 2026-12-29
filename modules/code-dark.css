@@ -1,0 +1,10 @@
+/* 代码块：应用内部写死白底且规则压过主题普通规则，暗色下整块
+   压回面板略深一档（背景需 !important，VM 实测），语法色/语言
+   标签在暗底上可读 */
+#write code { background: #2c313a; color: #d6dae1; }
+#write pre, #write pre.md-fences, #write .md-fences, #write .code-block {
+  background: #191c20 !important;
+  border-color: #333842;
+  color: #d6dae1;
+}
+#write pre code { background: transparent; color: inherit; }

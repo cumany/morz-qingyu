@@ -1,0 +1,91 @@
+.sidebar-tab.active { background: #3a404b; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4); }
+#morz .file-tree .tree-row:hover,
+#morz .file-tree .tree-row.selected,
+.favorite-row:hover,
+.outline-row:hover { background-color: rgba(255, 255, 255, 0.055); }
+#morz .file-tree .tree-row.active:hover { background-color: #343a45; }
+/* 列表模式（v1.1.0）：暗色下选中实底稍加重，hover/分隔走暗色 token */
+.files-list-row:hover { background: rgba(255, 255, 255, 0.05); }
+.files-list-row.active { background: color-mix(in srgb, var(--ui-accent) 24%, transparent); }
+.files-list-row.active:hover { background: color-mix(in srgb, var(--ui-accent) 30%, transparent); }
+.files-list-actions .icon-button:hover,
+.files-list-lens:hover { background: rgba(255, 255, 255, 0.07); }
+
+/* 文件夹视图 · 卡片模式（v1.2.0）：暗色同步 */
+.plugin-view-header.is-toolbar { background: var(--qy-panel); }
+.browser-layout-button[aria-pressed="true"] {
+  background: #3a404b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+.browser-zoom .icon-button:hover { background: #3a404b; }
+.folder-cards-folders .folder-card.is-folder,
+.folder-cards-folders .folder-card.is-file { background: #262b33; }
+.folder-cards-folders .folder-card.is-folder:hover,
+.folder-cards-folders .folder-card.is-file:hover {
+  background: color-mix(in srgb, var(--ui-accent) 16%, #262b33);
+}
+.folder-card-folder-icon,
+.folder-card-file-icon {
+  background: color-mix(in srgb, var(--ui-accent) 14%, #262b33);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 22%, #262b33);
+}
+.folder-cards-grid:not(.is-list) .folder-card {
+  background: #23272f;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.folder-cards-grid:not(.is-list) .folder-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+.folder-cards-grid:not(.is-list) .folder-card.is-selected {
+  background: color-mix(in srgb, var(--ui-accent) 18%, #23272f);
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview { color: #9aa1ab; }
+.folder-cards-grid:not(.is-list) .folder-card-preview blockquote { background: #262b33; }
+.folder-cards-grid:not(.is-list) .folder-card-preview pre { background: #191c20; }
+
+/* 文件夹图标砖按 tone 分色（v1.2.1）：暗色砖底加深、图标提亮 */
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="0"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="0"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="0"] { background: color-mix(in srgb, #e5534b 20%, #262b33); color: color-mix(in srgb, #e5534b 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="1"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="1"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="1"] { background: color-mix(in srgb, #e8893a 20%, #262b33); color: color-mix(in srgb, #e8893a 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="2"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="2"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="2"] { background: color-mix(in srgb, #c99a12 20%, #262b33); color: color-mix(in srgb, #c99a12 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="3"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="3"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="3"] { background: color-mix(in srgb, #3d9a50 20%, #262b33); color: color-mix(in srgb, #3d9a50 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="4"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="4"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="4"] { background: color-mix(in srgb, #2e9e8f 20%, #262b33); color: color-mix(in srgb, #2e9e8f 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="5"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="5"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="5"] { background: color-mix(in srgb, #0a6cff 20%, #262b33); color: color-mix(in srgb, #0a6cff 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="6"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="6"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="6"] { background: color-mix(in srgb, #7a6bd6 20%, #262b33); color: color-mix(in srgb, #7a6bd6 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="7"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="7"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="7"] { background: color-mix(in srgb, #b75bb5 20%, #262b33); color: color-mix(in srgb, #b75bb5 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="8"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="8"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="8"] { background: color-mix(in srgb, #d65b83 20%, #262b33); color: color-mix(in srgb, #d65b83 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="9"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="9"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="9"] { background: color-mix(in srgb, #8a6d4b 20%, #262b33); color: color-mix(in srgb, #8a6d4b 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="10"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="10"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="10"] { background: color-mix(in srgb, #7f9b3a 20%, #262b33); color: color-mix(in srgb, #7f9b3a 78%, #ffffff); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="11"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="11"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="11"] { background: color-mix(in srgb, #5f7f8f 20%, #262b33); color: color-mix(in srgb, #5f7f8f 78%, #ffffff); }
+
+/* 吸顶文件夹头（v1.3.1）：暗色面板色同理钉回，防通栏直角色带 */
+.sidebar { --tree-surface: var(--qy-panel, var(--ui-panel)); }
+#morz .tree-folder-head,
+.mtree .tree-folder-head { background: var(--qy-panel, var(--ui-panel)); }
+
+/* 侧栏搜索 / 筛选暗色（v1.3.4 自 misc-dark 挪入，与亮色同槽） */
+.search-input, .tree-filter { background: #262b33; }
+.search-input:focus { background: #1e2126; }

@@ -1,0 +1,4 @@
+.menubar-item:hover, .menubar-item.open,
+.titlebar .icon-button:hover,
+.tab:hover { background: rgba(255, 255, 255, 0.07); }
+.tab.active { background: #262b33; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), inset 0 0 0 1px var(--qy-border); }

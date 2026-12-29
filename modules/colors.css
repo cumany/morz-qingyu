@@ -1,0 +1,145 @@
+/* 清屿 Qingyu — 浅灰底、白色浮动面板、蓝色胶囊主按钮。
+   借的是现代客户端的设计语言（浮动卡片 / 胶囊控件 / 疏朗间距），
+   CSS 全部原创。不改 AI 输入框，不加图标栏——那两处不在主题的管辖内。 */
+
+/* @settings
+name: 清屿 · Qingyu
+id: morz-qingyu
+settings:
+  -
+    id: qingyu-accent
+    type: class-select
+    title: Accent
+    title.zh: 强调色
+    allowEmpty: false
+    default: qingyu-accent-blue
+    options:
+      -
+        label: Islet blue
+        label.zh: 屿蓝
+        value: qingyu-accent-blue
+        swatch: linear-gradient(135deg, #eef0f3, #0a6cff)
+      -
+        label: Pine green
+        label.zh: 松绿
+        value: qingyu-accent-green
+        swatch: linear-gradient(135deg, #eef0f3, #0e7a5f)
+      -
+        label: Amber
+        label.zh: 琥珀
+        value: qingyu-accent-amber
+        swatch: linear-gradient(135deg, #eef0f3, #d97706)
+*/
+
+:root {
+  /* 核心变量：带动整个 chrome */
+  --bg-color: #ffffff;
+  --text-color: #1c1e21;
+  --side-bar-bg-color: #ffffff;
+  --control-text-color: #454b54;
+  --item-hover-bg-color: rgba(20, 24, 32, 0.05);
+  --active-file-bg-color: #eceef2;
+  --primary-color: #0a6cff;
+  --select-text-bg-color: #cfe3ff;
+  --window-border: 1px solid #e3e6ea;
+  --ui-border-color: #e3e6ea;
+  --meta-content-color: #8a9099;
+  --text-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --monospace: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --write-font-size: 16px;
+  --write-line-height: 1.75;
+  --write-max-width: 760px;
+  --tree-guide-color: transparent;
+  /* 清屿自己的 token */
+  --qy-backdrop: #eceef1;
+  --qy-panel: #ffffff;
+  --qy-border: #e3e6ea;
+  --qy-radius: 14px;
+  --qy-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px rgba(16, 24, 40, 0.05);
+  --qy-pill-bg: #f0f1f4;
+  --qy-strong: #17191d;
+  --qy-text: #454b54;
+  --qy-muted: #8a9099;
+}
+/* 派生变量钉住：面板是白的，底是灰的，两者不能跟着 --bg-color 一起走 */
+:root, body {
+  --ui-bg: #ffffff;
+  --ui-panel: #ffffff;
+  --ui-text: var(--qy-text);
+  --ui-strong: var(--qy-strong);
+  --ui-muted: var(--qy-muted);
+  --ui-hover: rgba(20, 24, 32, 0.05);
+  --ui-active: #eceef2;
+  --ui-accent: var(--primary-color);
+  --ui-border: var(--qy-border);
+  --ui-shadow: 0 12px 32px rgba(16, 24, 40, 0.14), 0 2px 8px rgba(16, 24, 40, 0.08);
+}
+body.qingyu-accent-green { --primary-color: #0e7a5f; --ui-accent: #0e7a5f; }
+body.qingyu-accent-amber { --primary-color: #d97706; --ui-accent: #d97706; }
+
+/* ---------- 浮动面板骨架与未成槽外壳（v1.3.4 自 misc/sidebar 挪入） ----------
+   右栏、菜单/弹窗、工作区按钮等尚未成为独立槽位的外壳区域按
+   THEME-DEVELOPMENT §12 归 colors（纸面/卡片表面）；与 v1.3.3 逐条一致。 */
+/* ---------- 浮动面板骨架（桌面） ---------- */
+html, body { background: var(--qy-backdrop); }
+.app { background: var(--qy-backdrop); }
+.app-body { padding: 6px 10px 10px; gap: 10px; box-sizing: border-box; }
+.editor-column { min-width: 0; }
+.editor-pane {
+  background: var(--qy-panel);
+  border: 1px solid var(--qy-border);
+  border-radius: var(--qy-radius);
+  box-shadow: var(--qy-shadow);
+  overflow: hidden;
+}
+.right-panel {
+  background: var(--qy-panel);
+  border: 1px solid var(--qy-border);
+  border-radius: var(--qy-radius);
+  box-shadow: var(--qy-shadow);
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .app-body { padding: 0; gap: 0; }
+  .editor-pane, .right-panel { border: 0; border-radius: 0; box-shadow: none; }
+}
+
+/* ---------- 通用输入框：描边胶囊（v1.3.4 自 misc 挪入） ---------- */
+.text-input {
+  border-radius: 999px;
+  border: 1px solid var(--qy-border);
+  background: #f7f8fa;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.text-input:focus {
+  background: #ffffff;
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+/* 设置搜索框的放大镜压在输入框内左侧，通用 14px 左内边距会让
+   占位字与图标重叠，这两处单独让出图标位 */
+.prefs-search-input,
+.pref-theme-search-input { padding-left: 36px; }
+
+/* ---------- 菜单 / 弹窗 ---------- */
+.menu, .popup-menu, .history-popover, .modal, .dialog {
+  border-radius: var(--qy-radius);
+  border: 1px solid var(--qy-border);
+  box-shadow: var(--ui-shadow);
+}
+/* 菜单项应用样式 width:100%，再加左右 margin 就撑出 8px，
+   菜单 overflow-y:auto 连带出横向滚动条。width 改 auto 让
+   margin 在容器内消化，再兜底 overflow-x:hidden */
+.popup-menu { overflow-x: hidden; }
+.menu-item { border-radius: 8px; margin: 0 4px; width: auto; }
+.menu-item:hover, .menu-item:focus-visible, .menu-item.open {
+  background: var(--qy-pill-bg);
+  color: var(--qy-strong);
+}
+
+/* ---------- 工作区按钮（v1.3.4 自 sidebar 挪入：未成槽外壳归 colors） ---------- */
+.workspace-button { font-size: 15px; font-weight: 700; color: var(--qy-strong); border-radius: 999px; padding: 0 10px; }
+.workspace-button:hover { background: var(--qy-pill-bg); }

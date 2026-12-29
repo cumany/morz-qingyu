@@ -1,0 +1,419 @@
+/* ---------- 浮动面板骨架：侧栏面板 ---------- */
+.sidebar {
+  background: var(--qy-panel);
+  border: 1px solid var(--qy-border);
+  border-radius: var(--qy-radius);
+  box-shadow: var(--qy-shadow);
+  overflow: hidden;
+}
+@media (max-width: 760px) {
+  .sidebar { border-radius: 0 var(--qy-radius) var(--qy-radius) 0; }
+}
+
+/* ---------- 侧栏搜索 / 筛选：描边胶囊（v1.3.4 自 misc 挪入） ---------- */
+.search-box { padding: 4px 14px 8px; }
+.search-input, .tree-filter {
+  border-radius: 999px;
+  border: 1px solid var(--qy-border);
+  background: #f7f8fa;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.search-input:focus {
+  background: #ffffff;
+  border-color: var(--primary-color);
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-color) 18%, transparent);
+}
+.tree-filter { margin: 0 14px 8px; }
+
+/* ---------- 侧栏：分段胶囊 tab + 浅灰胶囊选中行 ---------- */
+.sidebar-tabs {
+  margin: 12px 14px 6px;
+  padding: 3px;
+  gap: 2px;
+  background: var(--qy-pill-bg);
+  border-bottom: 0;
+  border-radius: 999px;
+}
+.sidebar-tab { flex: 1; height: 30px; border-radius: 999px; color: var(--qy-muted); }
+.sidebar-tab:hover { background: transparent; color: var(--qy-text); }
+.sidebar-tab.active {
+  background: #ffffff;
+  color: var(--qy-strong);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+}
+.sidebar-split-toggle { flex: none; width: 30px; }
+.pane-header { padding: 8px 14px 4px; }
+/* 工作区按钮 v1.3.4 挪 colors（未成槽外壳），见 colors.css */
+.pane-actions .icon-button { border-radius: 999px; color: var(--qy-muted); }
+.pane-actions .icon-button:hover { background: var(--qy-pill-bg); color: var(--qy-strong); }
+
+#morz .file-tree .tree-row {
+  border-radius: 9px;
+  /* 只留左右 margin：虚拟列表按固定行高算坐标，上下 margin 会让行逐行漂移 */
+  margin: 0 8px;
+  font-size: 13.5px;
+  color: var(--qy-text);
+}
+/* 选中文件夹的子行不带色带：只有选中/悬停行本身有底色，
+   子树容器与普通行一律透明，避免一截一截的层级底色 */
+#morz .file-tree .tree-list,
+#morz .file-tree li { background: transparent; }
+/* 吸顶文件夹头（v1.3.1）：展开文件夹行被包进 .tree-folder-head 吸顶，
+   应用用 --tree-surface（--ui-text 4.5% + --ui-bg 派生）给它画通栏
+   直角底，比侧栏面板灰一档，圆角胶囊行外多一层矩形。钉回面板色；
+   吸顶要遮住下面滚过的行，底必须不透明，不能 transparent。
+   混入其它底主题时 --qy-panel 不存在，退回宿主 --ui-panel。 */
+.sidebar { --tree-surface: var(--qy-panel, var(--ui-panel)); }
+#morz .tree-folder-head,
+.mtree .tree-folder-head { background: var(--qy-panel, var(--ui-panel)); }
+#morz .file-tree .tree-row:not(.active):not(.selected):not(.is-multi-selected):not(.drop-target):not(:hover) {
+  background-color: transparent;
+}
+/* 箭头 / 文件夹图标 / 文字同基线对齐，图标槽不被压缩 */
+#morz .file-tree .tree-twisty {
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+#morz .file-tree .tree-dir > .icon {
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+#morz .file-tree .tree-name { font-size: inherit; line-height: 1.35; }
+#morz .file-tree .tree-row:hover { background-color: rgba(20, 24, 32, 0.045); }
+#morz .file-tree .tree-row.active {
+  background-color: var(--qy-pill-bg);
+  color: var(--qy-strong);
+  font-weight: 600;
+}
+#morz .file-tree .tree-row.active:hover { background-color: #e6e8ed; }
+#morz .file-tree .tree-row.selected { background-color: rgba(20, 24, 32, 0.045); color: var(--qy-strong); }
+.tree-count { background: var(--qy-pill-bg); color: var(--qy-muted); border-radius: 999px; }
+.favorite-row { border-radius: 9px; }
+.favorite-row:hover { background: rgba(20, 24, 32, 0.045); }
+.favorite-row.active { background: var(--qy-pill-bg); color: var(--qy-strong); font-weight: 600; }
+.outline-row { border-radius: 9px; margin: 0 8px; }
+.outline-row:hover { background: rgba(20, 24, 32, 0.045); }
+.outline-row.active { background: var(--qy-pill-bg); color: var(--qy-strong); border-left-color: transparent; font-weight: 600; }
+
+/* 文件夹彩色图标（对应参考图的彩色圆点标签） */
+#morz .file-tree .tree-dir > .icon { opacity: 0.9; }
+#morz .file-tree .tree-row[data-folder-tone="0"] > .icon { color: #e5534b; }
+#morz .file-tree .tree-row[data-folder-tone="1"] > .icon { color: #e8893a; }
+#morz .file-tree .tree-row[data-folder-tone="2"] > .icon { color: #c99a12; }
+#morz .file-tree .tree-row[data-folder-tone="3"] > .icon { color: #3d9a50; }
+#morz .file-tree .tree-row[data-folder-tone="4"] > .icon { color: #2e9e8f; }
+#morz .file-tree .tree-row[data-folder-tone="5"] > .icon { color: #0a6cff; }
+#morz .file-tree .tree-row[data-folder-tone="6"] > .icon { color: #7a6bd6; }
+#morz .file-tree .tree-row[data-folder-tone="7"] > .icon { color: #b75bb5; }
+#morz .file-tree .tree-row[data-folder-tone="8"] > .icon { color: #d65b83; }
+#morz .file-tree .tree-row[data-folder-tone="9"] > .icon { color: #8a6d4b; }
+#morz .file-tree .tree-row[data-folder-tone="10"] > .icon { color: #7f9b3a; }
+#morz .file-tree .tree-row[data-folder-tone="11"] > .icon { color: #5f7f8f; }
+
+/* ---------- 列表模式：AllNotes 骨架 + 清屿皮肤（v1.1.0） ----------
+   只做主题层能做的：三行层级靠藏 meta/chips 行、摘要一行截断、
+   选中整卡实底、发丝分隔。日期分组/搜索/首图缩略图/摘要清洗
+   是结构与数据层，主题不伪造。
+   行高 --files-row-h 是 CSS 变量且 JS 读它算窗口坐标，设 78px
+   与 JS 同步；但 JS 会缓存首次读到的值，运行中途切主题需重启
+   Morz 行高才对齐。 */
+.files-list {
+  --files-row-h: 78px;
+  padding: 4px 8px 24px;
+}
+.files-list-row {
+  border-radius: 12px;
+  padding: 11px 12px;
+  background: transparent;
+  box-shadow: none;
+}
+.files-list-row:hover { background: rgba(20, 24, 32, 0.045); }
+.files-list-row.active {
+  background: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+  box-shadow: none;
+}
+.files-list-row.active:hover {
+  background: color-mix(in srgb, var(--ui-accent) 20%, transparent);
+}
+/* 发丝分隔：未选中行底边一条，选中行不画（整卡实底自己成形） */
+.files-list-row.is-divided:not(.active) {
+  box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--qy-border) 70%, transparent);
+}
+.files-list-body { gap: 3px; }
+.files-list-name {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--qy-strong);
+}
+.files-list-date { font-size: 11px; color: var(--qy-muted); opacity: 1; }
+.files-list-alias { font-size: 12px; color: var(--qy-muted); }
+.files-list-excerpt {
+  -webkit-line-clamp: 1;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--qy-muted);
+}
+/* 字数/状态/标签药丸/任务进度退场：chips 行（标签+字数+任务）
+   与 meta 行（属性/父目录）整行藏。附件行保留 meta（类型/大小/日期）。 */
+.files-list-row:not(.is-media) .files-list-chips,
+.files-list-row:not(.is-media) .files-list-meta { display: none; }
+/* 空正文笔记的摘要位会填 frontmatter 属性行，一并藏，只留占位文案 */
+.files-list-excerpt.is-empty .files-list-prop-line { display: none; }
+.files-list-badge {
+  color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 12%, transparent);
+}
+/* 分组头与列头：小字灰字，计数退到背景 */
+.files-list-group { padding: 0 12px; border-bottom: 0; }
+.files-list-group:hover { background: transparent; }
+.files-list-group-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--qy-muted);
+}
+.files-list-group-icon { color: var(--qy-muted); opacity: 0.7; }
+.files-list-group-count { font-size: 11px; color: var(--qy-muted); }
+.files-list-head { padding: 4px 16px; border-bottom-color: color-mix(in srgb, var(--qy-border) 60%, transparent); }
+.files-list-title { font-size: 15px; font-weight: 700; color: var(--qy-strong); }
+.files-list-count { font-size: 11px; color: var(--qy-muted); }
+.files-list-actions .icon-button,
+.files-list-lens { border-radius: 999px; color: var(--qy-muted); }
+.files-list-actions .icon-button:hover,
+.files-list-lens:hover { background: var(--qy-pill-bg); color: var(--qy-strong); }
+.files-list-lens.is-active {
+  color: var(--ui-accent);
+  background: color-mix(in srgb, var(--ui-accent) 14%, transparent);
+}
+.files-list-thumb { border-radius: 10px; }
+
+/* ---------- 文件夹视图 · 卡片模式（v1.2.0） ----------
+   只改涂装，不动几何：网格 gap/padding、卡片 3:4 比例、文件夹
+   56px 行高都是 JS 窗口化坐标的依据，主题不碰。预览里的原始
+   标记（[ ]、注释、代码）是数据层，主题只弱化其视觉权重。 */
+/* 顶部工具条：白底 + 发丝线，分段与缩放收进胶囊 */
+.plugin-view-header.is-toolbar {
+  background: var(--qy-panel);
+  border-bottom: 1px solid color-mix(in srgb, var(--qy-border) 65%, transparent);
+}
+.folder-cards-back { border-radius: 999px; color: var(--qy-muted); }
+.folder-cards-back:hover { background: var(--qy-pill-bg); color: var(--qy-strong); }
+.folder-cards-breadcrumb .breadcrumb-part {
+  border-radius: 999px;
+  padding: 3px 9px;
+  color: var(--qy-muted);
+}
+.folder-cards-breadcrumb .breadcrumb-part:hover { background: var(--qy-pill-bg); color: var(--qy-strong); }
+.folder-cards-breadcrumb .breadcrumb-current { color: var(--qy-strong); font-weight: 650; }
+.browser-layout {
+  background: var(--qy-pill-bg);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+.browser-layout-button {
+  height: 26px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--qy-muted);
+  font-size: 12.5px;
+}
+.browser-layout-button:hover { background: transparent; color: var(--qy-strong); }
+.browser-layout-button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--qy-strong);
+  font-weight: 650;
+  border-color: transparent;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+}
+.browser-zoom {
+  background: var(--qy-pill-bg);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 1px;
+}
+.browser-zoom .icon-button { border-radius: 999px; color: var(--qy-muted); }
+.browser-zoom .icon-button:hover { background: #ffffff; color: var(--qy-strong); }
+.browser-size { color: var(--qy-muted); }
+.browser-options-button { border-radius: 999px; color: var(--qy-muted); }
+.browser-options-button:hover,
+.browser-options-button[aria-expanded="true"] { background: var(--qy-pill-bg); color: var(--qy-strong); }
+
+/* 文件夹 / 顶部文件项：浅灰圆角块成组，图标砖收小与文字同基线 */
+.folder-cards-folders .folder-card.is-folder,
+.folder-cards-folders .folder-card.is-file {
+  background: #f4f5f7;
+  border-color: transparent;
+  border-radius: 16px;
+  box-shadow: none;
+}
+.folder-cards-folders .folder-card.is-folder:hover,
+.folder-cards-folders .folder-card.is-file:hover {
+  background: color-mix(in srgb, var(--ui-accent) 10%, #f4f5f7);
+  border-color: transparent;
+  box-shadow: none;
+}
+.folder-cards-folders .folder-card.is-folder.is-selected,
+.folder-cards-folders .folder-card.is-file.is-selected {
+  background: color-mix(in srgb, var(--ui-accent) 16%, transparent);
+}
+.folder-cards-folders .folder-card.is-folder .folder-card-body,
+.folder-cards-folders .folder-card.is-file .folder-card-body {
+  gap: 10px;
+  padding: 8px 14px 8px 10px;
+}
+.folder-card-folder-icon,
+.folder-card-file-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ui-accent) 8%, #ffffff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ui-accent) 14%, #ffffff);
+}
+.folder-card-folder-icon svg { width: 19px; height: 19px; stroke-width: 1.6; }
+.folder-card-file-icon svg { width: 18px; height: 18px; }
+/* 文件夹图标砖按 tone 分色（v1.2.1）：与文件树同一套色彩系统，
+   砖底 = tone 色 12% 混白，图标 = tone 色本身。
+   注：0.4.0 文件夹卡片 DOM 未带 data-folder-tone（只有文件树行带），
+   以下规则在带属性的构建上自动生效；无属性时走上方浅砖细线屿蓝兜底 */
+.folder-card-folder-icon { color: var(--ui-accent); }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="0"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="0"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="0"] { background: color-mix(in srgb, #e5534b 12%, #ffffff); color: #e5534b; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="1"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="1"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="1"] { background: color-mix(in srgb, #e8893a 12%, #ffffff); color: #e8893a; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="2"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="2"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="2"] { background: color-mix(in srgb, #c99a12 12%, #ffffff); color: #c99a12; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="3"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="3"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="3"] { background: color-mix(in srgb, #3d9a50 12%, #ffffff); color: #3d9a50; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="4"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="4"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="4"] { background: color-mix(in srgb, #2e9e8f 12%, #ffffff); color: #2e9e8f; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="5"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="5"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="5"] { background: color-mix(in srgb, #0a6cff 12%, #ffffff); color: #0a6cff; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="6"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="6"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="6"] { background: color-mix(in srgb, #7a6bd6 12%, #ffffff); color: #7a6bd6; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="7"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="7"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="7"] { background: color-mix(in srgb, #b75bb5 12%, #ffffff); color: #b75bb5; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="8"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="8"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="8"] { background: color-mix(in srgb, #d65b83 12%, #ffffff); color: #d65b83; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="9"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="9"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="9"] { background: color-mix(in srgb, #8a6d4b 12%, #ffffff); color: #8a6d4b; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="10"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="10"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="10"] { background: color-mix(in srgb, #7f9b3a 12%, #ffffff); color: #7f9b3a; }
+.folder-cards-folders .folder-card.is-folder[data-folder-tone="11"] .folder-card-folder-icon,
+.folder-cards-folders .folder-card-body[data-folder-tone="11"] .folder-card-folder-icon,
+.folder-card-folder-icon[data-folder-tone="11"] { background: color-mix(in srgb, #5f7f8f 12%, #ffffff); color: #5f7f8f; }
+.folder-cards-folders .folder-card-title {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--qy-strong);
+}
+.folder-cards-folders .folder-card-meta { font-size: 11px; color: var(--qy-muted); }
+
+/* 笔记 / 文件 / 图片卡片：白底、14px 圆角、发丝边、极淡阴影 */
+.folder-cards-grid:not(.is-list) .folder-card {
+  background: #ffffff;
+  border: 1px solid var(--qy-border);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.folder-cards-grid:not(.is-list) .folder-card:hover {
+  border-color: color-mix(in srgb, var(--ui-accent) 45%, var(--qy-border));
+  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+}
+.folder-cards-grid:not(.is-list) .folder-card.is-selected {
+  background: color-mix(in srgb, var(--ui-accent) 10%, #ffffff);
+}
+.folder-cards-grid:not(.is-list) .folder-card-body { padding: 16px; gap: 8px; }
+.folder-cards-grid:not(.is-list) .folder-card-title {
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--qy-strong);
+}
+.folder-cards-grid:not(.is-list) .folder-card-date { font-size: 11px; color: var(--qy-muted); }
+.folder-cards-grid:not(.is-list) .folder-card-meta { font-size: 11px; color: var(--qy-muted); }
+/* 预览层级：正文灰字退后，标题站出来，列表/代码弱化 */
+.folder-cards-grid:not(.is-list) .folder-card-preview {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #6b7280;
+  opacity: 1;
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview h1,
+.folder-cards-grid:not(.is-list) .folder-card-preview h2,
+.folder-cards-grid:not(.is-list) .folder-card-preview h3,
+.folder-cards-grid:not(.is-list) .folder-card-preview h4,
+.folder-cards-grid:not(.is-list) .folder-card-preview h5,
+.folder-cards-grid:not(.is-list) .folder-card-preview h6 {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--qy-strong);
+  margin: 0.7em 0 0.35em;
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview p { margin: 0 0 0.6em; }
+.folder-cards-grid:not(.is-list) .folder-card-preview ul,
+.folder-cards-grid:not(.is-list) .folder-card-preview ol {
+  margin: 0.3em 0 0.6em;
+  padding-left: 1.15em;
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview li { margin: 0.15em 0; }
+.folder-cards-grid:not(.is-list) .folder-card-preview li::marker {
+  color: color-mix(in srgb, var(--ui-accent) 55%, var(--qy-muted));
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview blockquote {
+  margin: 0.5em 0;
+  padding: 0.45em 0.8em;
+  border-left: 3px solid color-mix(in srgb, var(--ui-accent) 35%, var(--qy-border));
+  background: #f7f8fa;
+  border-radius: 0 8px 8px 0;
+  color: var(--qy-muted);
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview pre {
+  margin: 0.5em 0;
+  padding: 0.6em 0.75em;
+  border-radius: 8px;
+  background: #f4f5f7;
+  color: var(--qy-muted);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview code {
+  background: var(--qy-pill-bg);
+  border-radius: 5px;
+  padding: 0.08em 0.32em;
+  color: var(--qy-text);
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview pre code { background: none; padding: 0; }
+.folder-cards-grid:not(.is-list) .folder-card-preview table { font-size: 0.95em; }
+.folder-cards-grid:not(.is-list) .folder-card-preview th,
+.folder-cards-grid:not(.is-list) .folder-card-preview td {
+  border-color: color-mix(in srgb, var(--qy-border) 75%, transparent);
+  padding: 3px 6px;
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview hr {
+  background: color-mix(in srgb, var(--qy-border) 75%, transparent);
+}
+.folder-cards-grid:not(.is-list) .folder-card-preview strong { color: var(--qy-text); font-weight: 650; }
+.folder-card-preview-heading { color: var(--qy-strong); font-weight: 650; }
+.folder-card-preview-code { color: var(--qy-muted); }
+/* 卡片预览底部渐隐：整数行裁剪的边缘不生硬 */
+.folder-cards-grid:not(.is-list):not(.is-masonry) .folder-card.is-note .folder-card-preview {
+  -webkit-mask-image: linear-gradient(to bottom, #000 92%, transparent);
+  mask-image: linear-gradient(to bottom, #000 92%, transparent);
+}

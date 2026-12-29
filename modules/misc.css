@@ -1,0 +1,101 @@
+/* 清屿 misc 槽：正文杂项（链接/分隔线/图片/高亮/键帽）与通用控件涂装。
+   v1.3.4 槽位归属修正：浮动面板骨架、菜单/弹窗、通用输入框挪 colors，
+   侧栏搜索/筛选挪 sidebar，规则逐条不变、仅换文件。 */
+
+/* ---------- 按钮：蓝色胶囊主按钮 / 描边胶囊次按钮 ---------- */
+.button {
+  border-radius: 999px;
+  border: 1px solid var(--qy-border);
+  background: #ffffff;
+  padding: 0 18px;
+  font-weight: 600;
+}
+.button:hover { background: #f7f8fa; filter: none; }
+.button-primary {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #ffffff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--primary-color) 35%, transparent);
+}
+.button-primary:hover { background: color-mix(in srgb, var(--primary-color) 88%, #000); }
+/* 危险按钮：主题 .button 的白底会盖掉应用的红底（同特异性、主题后注入），
+   不补这条就是白字白底。删除确认走这里。 */
+.button-danger {
+  background: #d1242f;
+  border-color: #d1242f;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(209, 36, 47, 0.32);
+}
+.button-danger:hover { background: #b81f29; }
+.icon-button { border-radius: 999px; }
+.icon-button:hover { background: var(--qy-pill-bg); color: var(--qy-strong); }
+
+/* ---------- 编辑工具栏：描边胶囊组 ---------- */
+.toolbar-bar {
+  background: #ffffff;
+  border-bottom: 1px solid #eef0f3;
+  padding: 6px 12px;
+}
+.toolbar-button, .toolbar-more-button { border-radius: 999px; color: var(--qy-text); }
+.toolbar-button:hover, .toolbar-more-button:hover { background: var(--qy-pill-bg); color: var(--qy-strong); }
+.toolbar-button.active { background: color-mix(in srgb, var(--primary-color) 12%, transparent); color: var(--primary-color); }
+.formatbar-scroll {
+  background: #ffffff;
+  border: 1px solid var(--qy-border);
+  box-shadow: var(--qy-shadow);
+}
+
+/* ---------- 正文杂项：链接 / 分隔线 / 图片 / 高亮 / 键帽 / 提示卡 ---------- */
+#write a { color: var(--primary-color); text-decoration: none; }
+#write a:hover { text-decoration: underline; text-underline-offset: 3px; }
+#write hr { height: 1px; background: #e8ebef; border: 0; margin: 2em 0; }
+#write img { border-radius: 12px; }
+#write mark { background: #fff0b3; border-radius: 4px; padding: 0 2px; }
+#write kbd {
+  font-family: var(--monospace);
+  font-size: 0.82em;
+  background: #f7f8fa;
+  border: 1px solid #e3e6ea;
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 0.1em 0.45em;
+}
+.md-alert { border-radius: 12px; }
+
+/* ---------- 市场视图切换：分段胶囊 ----------
+   按钮借用了 .text-input 类，主题给输入框的 14px 左右内边距
+   会把它撑成大圆并与相邻按钮重叠。这里把容器与按钮尺寸钉死：
+   胶囊容器 + 30px 圆按钮，选中项完整落在容器内。 */
+.plugin-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--qy-border);
+  border-radius: 999px;
+  background: var(--qy-pill-bg);
+  flex: none;
+  box-sizing: border-box;
+}
+.plugin-view-button {
+  width: 30px;
+  height: 30px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--qy-muted);
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.plugin-view-button:hover { background: rgba(20, 24, 32, 0.06); color: var(--qy-strong); }
+.plugin-view-button[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--primary-color);
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+}

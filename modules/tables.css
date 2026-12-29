@@ -1,0 +1,5 @@
+/* ---------- 表格 ---------- */
+#write table { border-collapse: separate; border-spacing: 0; border: 1px solid #e8ebef; border-radius: 12px; overflow: hidden; }
+#write table th { background: #f5f6f8; font-weight: 650; }
+#write table th, #write table td { border: 0; border-bottom: 1px solid #eef0f3; padding: 8px 14px; }
+#write table tr:last-child td { border-bottom: 0; }

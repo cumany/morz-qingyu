@@ -1,0 +1,10 @@
+/* ---------- 正文排版 ---------- */
+#write {
+  font-family: var(--text-font);
+  font-size: var(--write-font-size);
+  line-height: var(--write-line-height);
+  color: var(--text-color);
+  max-width: var(--write-max-width);
+  padding: 44px 48px 64px;
+}
+#write p { margin: 0 0 1em; }

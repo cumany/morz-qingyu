@@ -1,0 +1,7 @@
+#write table { border-color: #333842; }
+#write table th { background: #262b33; }
+#write table th, #write table td { border-bottom-color: #2a2f38; }
+/* 表格斑马行：应用内部写死白底，暗色下压回面板色阶（与墨栏同款修法） */
+#write table tr { background: transparent; }
+#write table tbody tr:nth-child(even) { background: color-mix(in srgb, #ffffff 3.5%, transparent); }
+#write table tbody tr:hover { background: color-mix(in srgb, #ffffff 5.5%, transparent); }

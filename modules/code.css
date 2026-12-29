@@ -1,0 +1,14 @@
+/* ---------- 代码 ---------- */
+#write code {
+  font-family: var(--monospace);
+  font-size: 0.88em;
+  background: #f2f4f7;
+  border-radius: 6px;
+  padding: 0.12em 0.38em;
+}
+#write pre, #write pre.md-fences {
+  background: #f7f8fa;
+  border: 1px solid #e8ebef;
+  border-radius: 12px;
+  padding: 14px 16px;
+}

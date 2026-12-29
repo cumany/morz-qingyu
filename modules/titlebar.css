@@ -1,0 +1,25 @@
+/* ---------- 浮动面板骨架：标题栏融进灰底 ---------- */
+.titlebar {
+  background: transparent;
+  border-bottom: 0;
+  padding: 6px 14px 2px;
+}
+/* ---------- 标题栏 / 标签页：胶囊 ---------- */
+.menubar-item { border-radius: 999px; padding: 0 12px; }
+.menubar-item:hover, .menubar-item.open { background: rgba(20, 24, 32, 0.06); color: var(--qy-strong); }
+.titlebar .icon-button { border-radius: 999px; }
+.titlebar .icon-button:hover { background: rgba(20, 24, 32, 0.06); color: var(--qy-strong); }
+.tabbar-strip { gap: 4px; padding: 2px; }
+.tab {
+  border-radius: 999px;
+  padding: 0 14px;
+  color: var(--qy-muted);
+}
+.tab:hover { background: rgba(20, 24, 32, 0.05); color: var(--qy-text); }
+.tab.active {
+  background: #ffffff;
+  color: var(--qy-strong);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.10), inset 0 0 0 1px var(--qy-border);
+}
+.tab-close { border-radius: 999px; }

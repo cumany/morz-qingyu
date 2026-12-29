@@ -1,0 +1,8 @@
+/* 清屿 Qingyu — 浅灰底、白色浮动面板、蓝色胶囊主按钮。
+   借的是现代客户端的设计语言（浮动卡片 / 胶囊控件 / 疏朗间距），
+   CSS 全部原创。不改 AI 输入框，不加图标栏——那两处不在主题的管辖内。
+
+   本主题已按 Morz 主题模块规范（v1.5）拆分为 11 个槽位模块：
+   colors / typography / headings / code / lists / quote / tables / misc /
+   sidebar / titlebar / statusbar。主题自定义参数（强调色）声明在
+   modules/colors.css，可在 设置 › 外观 › 主题设置与混搭 中逐槽替换。 */

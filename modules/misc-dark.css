@@ -1,0 +1,18 @@
+/* 搜索/筛选暗色 v1.3.4 挪 sidebar-dark，通用输入框暗色挪 colors-dark */
+.button { background: #262b33; }
+.button:hover { background: #2c313a; }
+.button-primary { color: #ffffff; }
+.button-danger { background: #d1242f; border-color: #d1242f; color: #ffffff; }
+.button-danger:hover { background: #b81f29; }
+.toolbar-bar { background: #1e2126; border-bottom-color: #2a2f38; }
+.formatbar-scroll { background: #262b33; }
+#write hr { background: #333842; }
+#write mark { background: #6b5a1e; color: #f2f4f7; }
+#write kbd { background: #262b33; border-color: #3a404b; }
+
+/* 市场视图切换（v1.1.1）：暗色选中圆用稍亮的面板色 */
+.plugin-view-button:hover { background: rgba(255, 255, 255, 0.07); }
+.plugin-view-button[aria-pressed="true"] {
+  background: #3a404b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
